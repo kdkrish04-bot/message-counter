@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Message Content</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            width: 400px;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 10px;
+            box-sizing: border-box;
+            resize: none;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .counter {
+            text-align: right;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .save {
+            background: #28a745;
+            color: white;
+        }
+
+        .clear {
+            background: #dc3545;
+            color: white;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        #status {
+            margin-top: 15px;
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Message Content</h2>
+
+    <textarea
+        id="message"
+        maxlength="200"
+        placeholder="Enter your message (maximum 200 characters)..."
+    ></textarea>
+
+    <div class="counter">
+        <span id="count">0</span>/200
+    </div>
+
+    <button class="save" onclick="saveMessage()">Save</button>
+    <button class="clear" onclick="clearMessage()">Clear</button>
+
+    <p id="status"></p>
+</div>
+
+<script>
+    const message = document.getElementById("message");
+    const count = document.getElementById("count");
+    const status = document.getElementById("status");
+
+    // Load saved message when page opens
+    window.onload = function () {
+        const savedMessage = localStorage.getItem("message");
+
+        if (savedMessage) {
+            message.value = savedMessage;
+            updateCount();
+        }
+    };
+
+    // Update character counter
+    message.addEventListener("input", updateCount);
+
+    function updateCount() {
+        count.textContent = message.value.length;
+    }
+
+    // Save message
+    function saveMessage() {
+        localStorage.setItem("message", message.value);
+        status.textContent = "Message saved successfully!";
+    }
+
+    // Clear message
+    function clearMessage() {
+        message.value = "";
+        localStorage.removeItem("message");
+        updateCount();
+        status.textContent = "Message cleared!";
+    }
+</script>
+
+</body>
+</html>
